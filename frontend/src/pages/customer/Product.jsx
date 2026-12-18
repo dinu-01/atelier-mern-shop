@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import toast from 'react-hot-toast';
@@ -118,14 +118,14 @@ function View({ product }) {
 
   const details = [['Delivery information', settings.shippingPolicy], ['Return policy', settings.returnPolicy], ['Material', [product.material, product.fabricType].filter(Boolean).join(' · ')], ['Washing instructions', product.careInstructions]];
   return (
-    <div className="page py-6">
-      <nav aria-label="Breadcrumb" className="mb-5 text-xs text-muted"><Link to="/">Home</Link> / <Link to={`/shop/${product.category?.slug}`}>{product.category?.name}</Link>{product.subcategory && <> / <Link to={`/shop/${product.category?.slug}/${product.subcategory.slug}`}>{product.subcategory.name}</Link></>} / {product.name}</nav>
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+    <div className="page py-4 lg:py-6">
+      <nav aria-label="Breadcrumb" className="mb-3 truncate text-xs text-muted lg:mb-5"><Link to="/">Home</Link> / <Link to={`/shop/${product.category?.slug}`}>{product.category?.name}</Link>{product.subcategory && <> / <Link to={`/shop/${product.category?.slug}/${product.subcategory.slug}`}>{product.subcategory.name}</Link></>} / {product.name}</nav>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
         <Gallery key={selection.colour?._id} images={selection.colour?.images || []} name={product.name} />
         <div className="min-w-0">
           <p className="eyebrow">{product.brand}</p>
-          <h1 className="mt-1 font-serif text-3xl sm:text-4xl">{product.name}</h1>
-          <a href="#reviews" className="mb-4 mt-2 flex items-center gap-2 text-sm text-muted"><Stars value={product.ratingAverage} /> {product.ratingCount} review(s)</a>
+          <h1 className="mt-1 font-serif text-2xl sm:text-4xl">{product.name}</h1>
+          <a href="#reviews" className="mb-2 mt-1 flex items-center gap-2 text-sm text-muted lg:mb-4 lg:mt-2"><Stars value={product.ratingAverage} /> {product.ratingCount} review(s)</a>
           <BuyBox product={product} selection={selection} />
           <p className="mt-6 text-sm leading-7 text-neutral-700">{product.description}</p>
           <div className="mt-6 border-t">
@@ -149,6 +149,11 @@ function View({ product }) {
 
 export default function Product() {
   const { slug } = useParams();
+  // A showroom tap can originate several screens down the home page. Reset
+  // before paint, so smooth scrolling cannot leave Safari at the footer.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [slug]);
   const { data, error, loading, retry } = useFetch(`/products/${slug}`);
   if (error === 'Product not found') return <NotFound />;
   if (error) return <ErrorState message={error} onRetry={retry} />;
