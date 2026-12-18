@@ -1,0 +1,8 @@
+{
+  "name": "atelier-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Optional browser end-to-end tests. Run against a disposable database: they create a customer, orders and a product.",
+  "scripts": { "setup": "npm install && npx playwright install chromium", "test": "node shop.e2e.mjs && node flows.e2e.mjs" },
+  "dependencies": { "playwright": "^1.49.0" }
+}

@@ -1,0 +1,11 @@
+export const money = (cents, symbol = 'Rs.') => `${symbol} ${((cents || 0) / 100).toLocaleString('en-LK', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+export const toCents = (v) => (v === '' || v === null || v === undefined ? null : Math.round(Number(v) * 100));
+export const fromCents = (v) => (v === null || v === undefined ? '' : v / 100);
+export const date = (d) => (d ? new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) : '—');
+export const dateTime = (d) => (d ? new Date(d).toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—');
+export const cx = (...c) => c.filter(Boolean).join(' ');
+export const PAYMENT_LABELS = { cod: 'Cash on delivery', bank_transfer: 'Bank transfer', payhere: 'Online payment (PayHere)' };
+export const DELIVERY_LABELS = { standard: 'Standard delivery', express: 'Express delivery', pickup: 'Store pickup' };
+export const readStore = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+export const writeStore = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ } };
+export const newKey = () => (globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`);

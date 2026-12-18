@@ -1,0 +1,39 @@
+{
+  "name": "atelier-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/manrope": "^5.3.2",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@reduxjs/toolkit": "^2.16.0",
+    "atelier-mern-shop": "file:..",
+    "axios": "^1.22.0",
+    "framer-motion": "^11.18.2",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.93.0",
+    "react-hot-toast": "^2.6.1",
+    "react-redux": "^9.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^2.15.4",
+    "three": "0.128.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.19",
+    "vite": "^6.4.6"
+  }
+}
